@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>
+      6. Crea una aplicación que contenga un párrafo con mucho texto. Debajo del
+      párrafo debe aparecer un botón por cada vocal. Al pulsar sobre una vocal,
+      esa vocal desaparecerá del texto.
+    </p>
+
+    <p class="texto">
+      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Omnis culpa eius
+      voluptate, expedita odit, nostrum ea asperiores numquam dolorem
+      perferendis illum! Ipsa nobis libero unde, quod officia repudiandae enim
+      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolor nesciunt
+      qui ducimus nostrum ipsa repellendus libero aut cupiditate sapiente omnis
+      illo inventore laboriosam alias exercitationem consectetur in, fugit
+      corrupti itaque? Lorem ipsum dolor sit amet consectetur adipisicing elit.
+      Eligendi esse ad omnis mollitia harum quis voluptatibus aliquam. Sed minus
+      deleniti, fuga, commodi, consequatur ratione corrupti quia soluta
+      veritatis sit eligendi? Lorem ipsum dolor sit amet consectetur adipisicing
+      elit. Nihil voluptatem quibusdam, aspernatur at eveniet ipsam! Ex quisquam
+      commodi excepturi ipsum optio magni nobis repellat, totam saepe est atque
+      quod? Neque. Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+      Nihil ex vitae excepturi! Itaque quos expedita mollitia fugit qui, nemo
+      vero odit! Nam ipsa numquam rerum voluptate sit et nihil quasi.
+    </p>
+    <button>a</button>
+    <button>e</button>
+    <button>i</button>
+    <button>o</button>
+    <button>u</button>
+
+    <script>
+      let texto = document.getElementsByClassName("texto")[0];
+      let botones = document.getElementsByTagName("button");
+      for (let boton of botones) {
+        boton.addEventListener("click", () => {
+          let letra = boton.textContent;
+          texto.textContent = texto.textContent.replaceAll(letra, "");
+          boton.disabled = "true"
+        });
+      }
+    </script>
+  </body>
+</html>

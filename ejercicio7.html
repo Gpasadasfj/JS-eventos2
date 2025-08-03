@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>
+      7. Escribe un programa para simular la velocidad de pulsación de dos
+      teclas. En pantalla aparecerán dos cajas, una verde y otra roja, una
+      debajo de otra. El alto de cada caja será de 40 px y el ancho inicial de
+      10 px cada una. La primera caja incrementará su ancho 5px cada vez que se
+      pulse la tecla [a]. La segunda caja hará lo mismo cuando se pulse la tecla
+      [ñ]. El juego termina cuando una de las cajas llega a 500 px de ancho. En
+      ese momento deben desactivarse los eventos de ambas teclas y mostrarse un
+      mensaje bajo las cajas que ponga «GANA VERDE» • «GANA ROJO». Se trata de
+      calcular con qué mano eres capaz de realizar más pulsaciones.
+    </p>
+
+    <style>
+      .caja1 {
+        background-color: green;
+        width: 10px;
+        height: 40px;
+      }
+
+      .caja2 {
+        background-color: red;
+        width: 10px;
+        height: 40px;
+      }
+
+      .container {
+        width: 500px;
+        border: 1px solid black;
+      }
+    </style>
+
+    <div class="container">
+      <div class="caja1 caja"></div>
+      <div class="caja2 caja"></div>
+    </div>
+
+    <script>
+      let caja1 = document.getElementsByClassName("caja1")[0];
+      let caja2 = document.getElementsByClassName("caja2")[0];
+
+      function manejarTecla (event) {
+        switch (event.key) {
+          case "a":
+            let widthActual1 = window.getComputedStyle(caja1).width;
+            let widthActualNumero1 = Number(widthActual1.slice(0, -2));
+
+            if (widthActualNumero1 != 500) {
+              widthActualNumero1 += 5;
+              caja1.style.width = widthActualNumero1 + "px";
+            } else {
+              document.removeEventListener("keydown", manejarTecla);
+              let ganador1 = document.createElement("h2");
+              ganador1.textContent = "Ganador jugador verde!!";
+              document.body.append(ganador1)
+            }
+            break
+          case "ñ":
+            let widthActual2 = window.getComputedStyle(caja2).width;
+            let widthActualNumero2 = Number(widthActual2.slice(0, -2));
+
+            if (widthActualNumero2 != 500) {
+              widthActualNumero2 += 5;
+              caja2.style.width = widthActualNumero2 + "px";
+            } else {
+              document.removeEventListener("keydown", manejarTecla);
+              let ganador2 = document.createElement("h2");
+              ganador2.textContent = "Ganador jugador rojo!!";
+              document.body.append(ganador2);
+            }
+            break
+        }}
+         document.addEventListener("keydown", manejarTecla);
+      ;
+    </script>
+  </body>
+</html>

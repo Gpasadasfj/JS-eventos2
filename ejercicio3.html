@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>
+      Escribe un programa que permita ordenar los elementos de una lista
+      desordenada. Cada elemento debe tener un aspa en su extremo derecho para
+      poder ser eliminado. Además, al final habrá un botón para añadir un
+      elemento. El texto del nuevo elemento se le debe pedir al usuario por
+      teclado.
+    </p>
+
+    <h1>Tareas para hoy</h1>
+    <ul id="lista">
+      <li>Leer <button class="botonEliminar">X</button></li>
+      <li>Hacer la compra <button class="botonEliminar">X</button></li>
+      <li>Estudiar <button class="botonEliminar">X</button></li>
+      <li>Pasear a los perros <button class="botonEliminar">X</button></li>
+      <li>Hacer la comida <button class="botonEliminar">X</button></li>
+    </ul>
+
+    <button id="ordenar">Ordenar</button>
+    <button id="añadir_elemento">Añadir elemento</button>
+
+    <script>
+      // Función para ordenar los li de la ul
+      function ordenarLista(lista) {
+        let listanueva = [];
+        for (let e of lista.children) {
+          listanueva.push(e.firstChild.textContent.trim());
+        }
+        listanueva.sort((a, b) =>
+          a.toLowerCase().localeCompare(b.toLowerCase())
+        );
+        return listanueva;
+      }
+
+      // Función para insertar todos los elementos ya ordenados
+      function insertarElementos(listaDesordenada, listaOrdenada) {
+        listaDesordenada.innerHTML = ""; // Limpiamos la lista original
+
+        for (let li of listaOrdenada) {
+          let newLi = document.createElement("li"); // Creamos un nuevo elemento li
+          newLi.textContent = li; // Le asignamos el valor del elemento ordenado al nuevo li
+          let newButton = document.createElement("button");
+          newButton.textContent = "X";
+          newButton.className = "botonEliminar";
+          newLi.append(newButton);
+          listaDesordenada.appendChild(newLi);
+        }
+      }
+
+      // Función para añadir elementos nuevos a la lista
+      function añadirElemento(listaOri) {
+        let nuevoElemento = prompt("Indique la nueva tarea que desea añadir: ");
+        let newLi = document.createElement("li");
+        let newButton = document.createElement("button");
+        newButton.textContent = "X";
+        newButton.className = "botonEliminar";
+        newLi.textContent = nuevoElemento;
+        newLi.append(newButton);
+        listaOri.append(newLi);
+      }
+
+      // Referencia a los elementos del DOM
+      let listaOriginal = document.getElementById("lista");
+      let ordenar = document.getElementById("ordenar");
+      let añadirElementoButton = document.getElementById("añadir_elemento");
+      let botonEliminar = document.getElementsByClassName("botonEliminar");
+
+      // Evento para ordenar los li de la ul
+      ordenar.addEventListener("click", () => {
+        let listaOrdenada = ordenarLista(listaOriginal);
+        insertarElementos(listaOriginal, listaOrdenada);
+      });
+
+      // Evento para añadir elementos
+      añadirElementoButton.addEventListener("click", () => {
+        añadirElemento(listaOriginal);
+      });
+
+      // Evento para eliminar elementos
+      listaOriginal.addEventListener("click", (event) => {
+        if (event.target.classList.contains("botonEliminar")) {
+          event.target.parentElement.remove();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>
+      4. Elabora un programa que vaya rellenando un párrafo de forma dinámica
+      con todas las letras que vaya pulsando el usuario sobre cualquier elemento
+      de la página. Al final del párrafo debes incluir un botón para limpiar el
+      contenido del párrafo.
+    </p>
+    <p class="parrafoDinamico"></p>
+    <button class="eliminarTexto">Limpiar texto</button>
+
+    <style>
+      .parrafoDinamico {
+        border: 1px solid black;
+        height: 200px;
+        width: 100%;
+      }
+    </style>
+
+    <script>
+      let pDinamico = document.getElementsByClassName("parrafoDinamico")[0];
+      let button = document.getElementsByClassName("eliminarTexto")[0];
+
+      document.body.addEventListener("keydown", (event) => {
+        switch (event.key) {
+          case "ArrowUp":
+            break;
+          case "ArrowDown":
+            break;
+          case "ArrowLeft":
+            break;
+          case "ArrowRight":
+            break;
+          case "Shift":
+            break;
+          case "Enter":
+            pDinamico.innerText += "\n";
+            break;
+          case "Backspace":
+            pDinamico.innerText = pDinamico.innerText.slice(0, -1);
+            break;
+          default:
+            pDinamico.innerText += event.key;
+        }
+      });
+
+      button.addEventListener("click", () => {
+        pDinamico.innerText = "";
+      });
+    </script>
+  </body>
+</html>

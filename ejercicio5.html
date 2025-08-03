@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>
+      5. Crea una rutina que no permita que el ratón se coloque encima de una
+      caja azul de 100 x 100 px. Cada vez que el ratón intente colocarse encima,
+      la posición de la caja debe cam- biar aleatoriamente por la página.
+    </p>
+
+    <div class="cajaAzul"></div>
+
+    <style>
+      .cajaAzul {
+        background-color: blue;
+        width: 100px;
+        height: 100px;
+        position: absolute;
+        transition: 0.5s all ease;
+      }
+    </style>
+    <script>
+      let cajaAzul = document.getElementsByClassName("cajaAzul")[0];
+
+      cajaAzul.addEventListener("mouseenter", () => {
+        let maxWidth = window.outerWidth - 200;
+        let maxHeight = window.outerHeight - 200;
+
+        let ejeX = Math.floor(Math.random() * maxWidth);
+        let ejeY = Math.floor(Math.random() * maxHeight);
+
+        cajaAzul.style.left = ejeX + "px";
+        cajaAzul.style.top = ejeY + "px";
+      })
+    </script>
+  </body>
+</html>
